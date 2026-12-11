@@ -1,4 +1,7 @@
+"use client";
+
 import type { CSSProperties } from "react";
+import { useEffect, useState } from "react";
 
 const flakes = Array.from({ length: 28 }, (_, index) => ({
   left: `${(index * 37 + 11) % 100}%`,
@@ -10,6 +13,14 @@ const flakes = Array.from({ length: 28 }, (_, index) => ({
 }));
 
 export default function Snowfall() {
+  const [isDecember, setIsDecember] = useState(false);
+
+  useEffect(() => {
+    setIsDecember(new Date().getMonth() === 11);
+  }, []);
+
+  if (!isDecember) return null;
+
   return (
     <div className="snowfall" aria-hidden="true">
       {flakes.map((flake, index) => (
