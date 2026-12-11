@@ -4,6 +4,42 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall__flake {
+  position: absolute;
+  top: -1.5rem;
+  left: var(--snow-left);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: var(--snow-size);
+  line-height: 1;
+  opacity: var(--snow-opacity);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+  animation: snowfall-drift var(--snow-duration) var(--snow-delay) linear infinite;
+  will-change: transform;
+}
+
+@keyframes snowfall-drift {
+  from {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--snow-drift), 110vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
+
 :root {
   /* Dark / elegant black theme (default) */
   --background: #0a0a0a;
